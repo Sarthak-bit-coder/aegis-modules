@@ -1,0 +1,12 @@
+name: Something is wrong
+description: A bug, a wrong number or an unclear page
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What happened, and what did you expect? }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: How can we see it ourselves?, description: "The page, what you pressed, and your browser. For a wrong number, add your source." }
+    validations: { required: true }

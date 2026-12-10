@@ -1,0 +1,27 @@
+{
+  "spec": 1,
+  "type": "BLD",
+  "name": "Bleed control, light",
+  "author": "Sarthak-bit-coder",
+  "license": "CERN-OHL-P-2.0",
+  "contents": [
+    "compressed packing gauze, 34 g (maker's figure)"
+  ],
+  "kit": "light",
+  "keywords": [
+    "bleeding",
+    "wound",
+    "gunshot"
+  ],
+  "research": "Heavy bleeding: packing and pressing the wound buys time before crews arrive. Unverified, confirm with a medical director. Leaves out the tourniquet.",
+  "payloadG": 34,
+  "modules": [
+    {
+      "id": "BLD-11",
+      "expires": "2028-08",
+      "charge": 90,
+      "lot": "DEMO-BLD-11",
+      "agency": "Example PD (made up)"
+    }
+  ]
+}

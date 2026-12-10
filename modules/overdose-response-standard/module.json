@@ -1,0 +1,29 @@
+{
+  "spec": 1,
+  "type": "NAL",
+  "name": "Overdose response, standard",
+  "author": "Sarthak-bit-coder",
+  "license": "CERN-OHL-P-2.0",
+  "contents": [
+    "two naloxone sprays",
+    "gloves",
+    "face shield (all together 42 g, estimate)"
+  ],
+  "kit": "standard",
+  "keywords": [
+    "overdose",
+    "unresponsive",
+    "blue lips"
+  ],
+  "research": "Suspected opioid overdose: nasal naloxone is the usual first aid. Carries a second dose. Unverified, confirm with a medical director.",
+  "payloadG": 42,
+  "modules": [
+    {
+      "id": "NAL-01",
+      "expires": "2027-11",
+      "charge": 90,
+      "lot": "DEMO-NAL-01",
+      "agency": "Example PD (made up)"
+    }
+  ]
+}

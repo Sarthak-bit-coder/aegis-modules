@@ -1,0 +1,27 @@
+{
+  "spec": 1,
+  "type": "COM",
+  "name": "Communications, standard",
+  "author": "Sarthak-bit-coder",
+  "license": "CERN-OHL-P-2.0",
+  "contents": [
+    "phone, 100 g (estimate)"
+  ],
+  "kit": "standard",
+  "keywords": [
+    "stranded",
+    "trapped",
+    "no signal"
+  ],
+  "research": "Person cut off from help: lets dispatch talk to them. Has a screen. Unverified.",
+  "payloadG": 100,
+  "modules": [
+    {
+      "id": "COM-01",
+      "expires": "2030-06",
+      "charge": 90,
+      "lot": "DEMO-COM-01",
+      "agency": "Example PD (made up)"
+    }
+  ]
+}

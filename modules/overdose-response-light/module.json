@@ -1,0 +1,27 @@
+{
+  "spec": 1,
+  "type": "NAL",
+  "name": "Overdose response, light",
+  "author": "Sarthak-bit-coder",
+  "license": "CERN-OHL-P-2.0",
+  "contents": [
+    "one printed trainer spray, 6 g"
+  ],
+  "kit": "light",
+  "keywords": [
+    "overdose",
+    "unresponsive",
+    "blue lips"
+  ],
+  "research": "Suspected opioid overdose: nasal naloxone is the usual first aid. One dose only, so no second dose if the first does not work. Unverified, confirm with a medical director.",
+  "payloadG": 6,
+  "modules": [
+    {
+      "id": "NAL-11",
+      "expires": "2027-11",
+      "charge": 90,
+      "lot": "DEMO-NAL-11",
+      "agency": "Example PD (made up)"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "spec": 1,
+  "note": "Nobody has weighed or flown any of this. Masses come from sliced parts and part lists. limitG is the room left for a loaded module after the drone's bracket.",
+  "shellAndElectronicsG": {
+    "standard": 154.4,
+    "light": 152.4
+  },
+  "drones": [
+    {
+      "id": "X10-1",
+      "name": "Skydio X10",
+      "limitG": 315,
+      "why": "385 g attachment limit minus a 70 g bracket",
+      "source": "https://www.skydio.com/x10/technical-specs"
+    },
+    {
+      "id": "M4TD-1",
+      "name": "DJI Matrice 4TD",
+      "limitG": 174,
+      "why": "240 g takeoff margin minus a 66 g bracket",
+      "source": "https://enterprise.dji.com/dock-3/specs"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "spec": 1,
+  "type": "COM",
+  "name": "Communications, light",
+  "author": "Sarthak-bit-coder",
+  "license": "CERN-OHL-P-2.0",
+  "contents": [
+    "small two-way radio board",
+    "speaker",
+    "microphone (all together 36 g, estimate)"
+  ],
+  "kit": "light",
+  "keywords": [
+    "stranded",
+    "trapped",
+    "no signal"
+  ],
+  "research": "Person cut off from help: lets dispatch talk to them. Has no screen. Unverified.",
+  "payloadG": 36,
+  "modules": [
+    {
+      "id": "COM-11",
+      "expires": "2030-06",
+      "charge": 90,
+      "lot": "DEMO-COM-11",
+      "agency": "Example PD (made up)"
+    }
+  ]
+}

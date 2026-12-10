@@ -1,0 +1,26 @@
+name: Module idea
+description: Suggest a module, even if you cannot build it
+title: "Module idea: "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Please leave out real patient, agency or officer details.
+  - type: textarea
+    id: need
+    attributes: { label: What emergency is it for?, description: Who needs it, and what happens today while they wait? }
+    validations: { required: true }
+  - type: textarea
+    id: contents
+    attributes: { label: What would be inside?, description: List each item and its weight in grams if you know it. Contents need to stay under about 160 g for the Skydio X10. }
+    validations: { required: true }
+  - type: textarea
+    id: source
+    attributes: { label: Where did you read that it helps?, description: A link is best. Say so if you are not sure. }
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Before you send it
+      options:
+        - label: It is not a weapon, an irritant, a restraint or a surveillance payload
+          required: true

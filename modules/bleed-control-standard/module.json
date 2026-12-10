@@ -1,0 +1,27 @@
+{
+  "spec": 1,
+  "type": "BLD",
+  "name": "Bleed control, standard",
+  "author": "Sarthak-bit-coder",
+  "license": "CERN-OHL-P-2.0",
+  "contents": [
+    "trainer tourniquet, 77 g (about 2.7 oz)"
+  ],
+  "kit": "standard",
+  "keywords": [
+    "bleeding",
+    "wound",
+    "gunshot"
+  ],
+  "research": "Heavy bleeding: a tourniquet on an arm or leg buys time before crews arrive. Unverified, confirm with a medical director.",
+  "payloadG": 77,
+  "modules": [
+    {
+      "id": "BLD-01",
+      "expires": "2028-08",
+      "charge": 90,
+      "lot": "DEMO-BLD-01",
+      "agency": "Example PD (made up)"
+    }
+  ]
+}

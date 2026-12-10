@@ -1,0 +1,27 @@
+{
+  "spec": 1,
+  "type": "FLT",
+  "name": "Flotation, light",
+  "author": "Sarthak-bit-coder",
+  "license": "CERN-OHL-P-2.0",
+  "contents": [
+    "small float the person inflates, 110 g (estimate)"
+  ],
+  "kit": "light",
+  "keywords": [
+    "drowning",
+    "swimmer",
+    "overboard"
+  ],
+  "research": "Person in open water: something to hold until rescuers arrive. They must be able to pull the tab. Unverified.",
+  "payloadG": 110,
+  "modules": [
+    {
+      "id": "FLT-11",
+      "expires": "2030-06",
+      "charge": 90,
+      "lot": "DEMO-FLT-11",
+      "agency": "Example PD (made up)"
+    }
+  ]
+}
