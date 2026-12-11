@@ -10,10 +10,12 @@ Thank you for helping. You can add a module, add a drone, or correct a number.
 - You made it or have the right to share it.
 - It has no real patient, agency or officer details. Everything here is public.
 
+- Say whether each claim is real (built, measured, or checked by a test) or simulated or on paper. Do not call anything "first" or "only", and do not say built, weighed, tested or flown until it is.
+
 Nothing may ask a dock to skip its checks or release a module without a person's signed approval.
 
 ## Rules for a drone
-Use the maker's own published figures and link to them. `limitG` is the smaller of the takeoff margin and the maker's attachment limit, minus the bracket. Say how you got the bracket's mass.
+Use the maker's own published figures and link to them. `attachmentLimitG` is the smaller of the takeoff margin and the maker's attachment limit. `limitG` is that minus `mountG`, the mass of the mount that holds the module. Say how you got the mount's mass and mark it "estimate" until it is weighed.
 
 ## What happens next
 GitHub runs the check on your pull request. A team member reads it and merges it. Being listed means the numbers fit. It is not a safety or medical approval.

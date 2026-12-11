@@ -1,24 +1,34 @@
 {
   "spec": 1,
-  "note": "Nobody has weighed or flown any of this. Masses come from sliced parts and part lists. limitG is the room left for a loaded module after the drone's bracket.",
-  "shellAndElectronicsG": {
-    "standard": 154.4,
-    "light": 152.4
-  },
+  "note": "Nobody has weighed or flown any of this. Every mass is worked out from a slicer or a part list. limitG is the room left for the loaded module after the drone's mount: the maker's attachment limit minus the mount.",
+  "moduleEmptyG": 128,
   "drones": [
     {
       "id": "X10-1",
       "name": "Skydio X10",
-      "limitG": 315,
-      "why": "385 g attachment limit minus a 70 g bracket",
-      "source": "https://www.skydio.com/x10/technical-specs"
+      "attachmentLimitG": 385,
+      "mountG": 109,
+      "limitG": 276,
+      "why": "385 g attachment limit minus a 109 g mount (X10 saddle)",
+      "source": "https://www.skydio.com/products/attachments"
     },
     {
-      "id": "M4TD-1",
-      "name": "DJI Matrice 4TD",
-      "limitG": 174,
-      "why": "240 g takeoff margin minus a 66 g bracket",
-      "source": "https://enterprise.dji.com/dock-3/specs"
+      "id": "EVOMAX4T-1",
+      "name": "Autel EVO Max 4T",
+      "attachmentLimitG": 379,
+      "mountG": 121,
+      "limitG": 258,
+      "why": "1,999 g takeoff limit minus 1,620 g aircraft is 379 g, minus a 121 g mount (universal saddle)",
+      "source": "https://auteldrones.com/products/evo-max-4t"
+    },
+    {
+      "id": "M30T-1",
+      "name": "DJI Matrice 30T",
+      "attachmentLimitG": 299,
+      "mountG": 121,
+      "limitG": 178,
+      "why": "4,069 g takeoff limit minus 3,770 g aircraft is 299 g, minus a 121 g mount (universal saddle)",
+      "source": "https://www.dji.com/support/product/matrice-30"
     }
   ]
 }

@@ -8,9 +8,9 @@ export const spec = JSON.parse(readFileSync(new URL('./spec/drones.json', import
 const max = Math.max(...spec.drones.map((d) => d.limitG));
 const FIELDS = ['spec', 'type', 'name', 'author', 'license', 'contents', 'kit', 'keywords', 'research', 'payloadG', 'reference', 'replaces', 'modules'];
 const PASSPORT = ['id', 'expires', 'charge', 'lot', 'agency'];
-const text = (s, min, most) => typeof s === 'string' && s.trim().length >= min && s.length <= most && !/[<>\n]/.test(s);
+const text = (s, min, most) => typeof s === 'string' && s.trim().length >= min && s.length <= most && !/[<>\n]|:\/\/|\]\(/.test(s); // no markup, links or images: text ends up in generated READMEs
 
-export const massG = (d) => Math.round(spec.shellAndElectronicsG[d.kit ?? 'standard'] + d.payloadG);
+export const massG = (d) => Math.round(spec.moduleEmptyG + d.payloadG); // one module for every drone, so one empty mass
 export const fits = (d) => spec.drones.map((x) => ({ ...x, spareG: x.limitG - massG(d), ok: massG(d) < x.limitG }));
 
 /** One module.json -> a list of things to fix. Empty means it passes. */
@@ -23,10 +23,10 @@ export function problems(def) {
   if (!/^[A-Za-z\d][A-Za-z\d-]{0,38}$/.test(d.author ?? '')) e.push('author must be your GitHub username');
   if (d.license !== 'CERN-OHL-P-2.0') e.push('license must be CERN-OHL-P-2.0, so anyone can build the module');
   if (!Array.isArray(d.contents) || !d.contents.length || d.contents.length > 12 || !d.contents.every((c) => text(c, 3, 60))) e.push('contents must list 1 to 12 items, each 3 to 60 characters');
-  if (d.kit !== undefined && !['light', 'standard'].includes(d.kit)) e.push('kit must be light or standard');
+  if (d.kit !== undefined && !['light', 'standard'].includes(d.kit)) e.push('kit must be light or standard (a label for the size of the contents, the module is the same)');
   if (!Array.isArray(d.keywords) || d.keywords.length < 2 || !d.keywords.every((k) => /^[a-z][a-z ]{2,29}$/.test(k))) e.push('keywords must be two or more, each 3 to 30 lowercase letters');
   if (!text(d.research, 10, 400)) e.push('research must be one honest line, 10 to 400 characters');
-  if (d.reference !== undefined && !/^[\w(),.%-]{1,80}$/.test(d.reference)) e.push('reference must be a Wikipedia page title');
+  if (d.reference !== undefined && !/^[\w(),.%-]{1,80}$/.test(d.reference)) e.push('reference must be a public article title (letters, digits and ( ) , . % - only)');
   if (d.replaces !== undefined && !/^[A-Z]{3}-\d{2}$/.test(d.replaces)) e.push('replaces must be a passport id, like NAL-01');
   if (!(Number.isFinite(d.payloadG) && d.payloadG >= 1 && d.payloadG <= 300)) e.push('payloadG must be a number from 1 to 300');
   else if (massG(d) >= max) e.push(`loaded module would reach ${massG(d)} g. No listed drone can carry ${max} g or more`);
@@ -53,9 +53,9 @@ export function clashes(list) {
 }
 
 const START = '<!-- drones:start, made by check.mjs -->', END = '<!-- drones:end -->';
-export const table = (d) => `${START}\nLoaded mass: **${massG(d)} g**, worked out, not weighed.\n\n| Drone | Room for a module | Fits? | Spare |\n|---|---|---|---|\n${fits(d).map((x) => `| ${x.name} | ${x.limitG} g | ${x.ok ? 'Yes' : 'No'} | ${x.ok ? `${x.spareG} g` : x.spareG ? `${-x.spareG} g too heavy` : 'none, it must be under the limit'} |`).join('\n')}\n${END}`;
+export const table = (d) => `${START}\nLoaded mass: **${massG(d)} g**, worked out from a 128 g empty module plus contents. Not weighed.\n\n| Drone | Room for a module | Fits? | Spare |\n|---|---|---|---|\n${fits(d).map((x) => `| ${x.name} | ${x.limitG} g | ${x.ok ? 'Yes' : 'No'} | ${x.ok ? `${x.spareG} g` : x.spareG ? `${-x.spareG} g too heavy` : 'none, it must be under the limit'} |`).join('\n')}\n${END}`;
 const swap = (s, t) => { const a = s.indexOf(START), b = s.indexOf(END); return a < 0 || b < a ? `${s.trimEnd()}\n\n${t}\n` : s.slice(0, a) + t + s.slice(b + END.length); };
-const page = (d) => `# ${d.name}\n\n${d.research}\n\n**Inside:** ${d.contents.join('; ')}\n\n**Status:** level 1, a definition. Nobody has built or tested it.\n\n## Which drones can carry it\n\n`;
+const page = (d) => `# ${d.name}\n\n${d.research}\n\n**Inside:** ${d.contents.join('; ')}\n\n**Status:** level 1, a definition on paper. Not built, not weighed, not tested.\n\n## Which drones can carry it\n\n`;
 const list = (all) => `${START}\n| Module | Loaded mass | ${spec.drones.map((x) => x.name).join(' | ')} |\n|---|---|${spec.drones.map(() => '---|').join('')}\n${all.map(({ dir, def }) => `| [${def.name.replace(/[[\]|]/g, '')}](modules/${dir}/) | ${massG(def)} g | ${fits(def).map((x) => (x.ok ? 'Fits' : 'Too heavy')).join(' | ')} |`).join('\n')}\n${END}`;
 
 function main(write) {

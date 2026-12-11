@@ -4,15 +4,16 @@ Suspected opioid overdose: nasal naloxone is the usual first aid. One dose only,
 
 **Inside:** one printed trainer spray, 6 g
 
-**Status:** level 1, a definition. Nobody has built or tested it.
+**Status:** level 1, a definition on paper. Not built, not weighed, not tested.
 
 ## Which drones can carry it
 
 <!-- drones:start, made by check.mjs -->
-Loaded mass: **158 g**, worked out, not weighed.
+Loaded mass: **134 g**, worked out from a 128 g empty module plus contents. Not weighed.
 
 | Drone | Room for a module | Fits? | Spare |
 |---|---|---|---|
-| Skydio X10 | 315 g | Yes | 157 g |
-| DJI Matrice 4TD | 174 g | Yes | 16 g |
+| Skydio X10 | 276 g | Yes | 142 g |
+| Autel EVO Max 4T | 258 g | Yes | 124 g |
+| DJI Matrice 30T | 178 g | Yes | 44 g |
 <!-- drones:end -->

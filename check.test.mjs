@@ -10,7 +10,7 @@ test('a good module passes and each broken rule is named', () => {
   assert.deepEqual(problems(good), []);
   const bad = (patch, re) => assert.match(problems({ ...good, ...patch }).join(' | '), re);
   bad({ type: 'hyp' }, /three capital letters/); bad({ author: 'a b' }, /GitHub username/); bad({ license: 'MIT' }, /CERN-OHL-P/);
-  bad({ contents: ['<script>'] }, /contents/); bad({ keywords: ['one'] }, /keywords/); bad({ weight: 3 }, /"weight" is not a field/);
+  bad({ contents: ['<script>'] }, /contents/); bad({ research: 'See http://example.com for the tracking pixel' }, /research/); bad({ contents: ['![x](y)'] }, /contents/); bad({ keywords: ['one'] }, /keywords/); bad({ weight: 3 }, /"weight" is not a field/);
   bad({ kit: 'heavy' }, /light or standard/); bad({ payloadG: 222 }, /No listed drone/); bad({ payloadG: 0 }, /payloadG/);
   bad({ modules: [{ ...pass, id: 'NAL-01' }] }, /passport id/); bad({ modules: [{ ...pass, expires: '2029-13' }] }, /YYYY-MM/);
   bad({ modules: [{ ...pass, charge: 101 }] }, /charge/); bad({ modules: [{ ...pass, lot: undefined }] }, /lot/);
@@ -18,10 +18,12 @@ test('a good module passes and each broken rule is named', () => {
 });
 
 test('a module exactly at a limit does not fit, one gram under does', () => {
-  const at = (grams) => fits({ payloadG: grams - spec.shellAndElectronicsG.standard }).map((x) => x.ok);
-  assert.deepEqual(at(174), [true, false]);
-  assert.deepEqual(at(173), [true, true]);
-  assert.deepEqual(at(315), [false, false]);
+  const at = (grams) => fits({ payloadG: grams - spec.moduleEmptyG }).map((x) => x.ok);
+  assert.deepEqual(at(258), [true, false, false]);
+  assert.deepEqual(at(257), [true, true, false]);
+  assert.deepEqual(at(177), [true, true, true]);
+  assert.deepEqual(at(178), [true, true, false]);
+  assert.deepEqual(at(276), [false, false, false]);
   assert.match(table(good), new RegExp(`Loaded mass: \\*\\*${massG(good)} g`));
 });
 
