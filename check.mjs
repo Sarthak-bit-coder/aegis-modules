@@ -4,14 +4,32 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
-export const spec = JSON.parse(readFileSync(new URL('./spec/drones.json', import.meta.url), 'utf8'));
-const max = Math.max(...spec.drones.map((d) => d.limitG));
+const raw = JSON.parse(readFileSync(new URL('./spec/drones.json', import.meta.url), 'utf8'));
+/** limitG is the most a loaded module may weigh on that drone: the maker's limit minus the mount that holds it. */
+export const spec = { ...raw, drones: raw.drones.map((d) => ({ ...d, limitG: d.makerLimitG - d.mountG })) };
 const FIELDS = ['spec', 'type', 'name', 'author', 'license', 'contents', 'kit', 'keywords', 'research', 'payloadG', 'reference', 'replaces', 'modules'];
 const PASSPORT = ['id', 'expires', 'charge', 'lot', 'agency'];
 const text = (s, min, most) => typeof s === 'string' && s.trim().length >= min && s.length <= most && !/[<>\n]/.test(s);
 
-export const massG = (d) => Math.round(spec.shellAndElectronicsG[d.kit ?? 'standard'] + d.payloadG);
-export const fits = (d) => spec.drones.map((x) => ({ ...x, spareG: x.limitG - massG(d), ok: massG(d) < x.limitG }));
+export const massG = (d) => Math.round(spec.moduleG + d.payloadG);
+/** ok: under the limit. reserveOk: module and mount together stay under 80 % of the maker's limit. Both are paper numbers. */
+export const fits = (d) => spec.drones.map((x) => ({ ...x, spareG: x.limitG - massG(d), ok: massG(d) < x.limitG, reserveOk: massG(d) + x.mountG <= (1 - spec.reserve) * x.makerLimitG }));
+
+/** drones.json -> a list of things to fix. */
+export function droneProblems(s = raw) {
+  const e = [];
+  if (!(s.moduleG > 0)) e.push('moduleG must be a positive number');
+  if (!(s.reserve > 0 && s.reserve < 1)) e.push('reserve must be between 0 and 1');
+  const ids = new Set();
+  for (const d of s.drones ?? []) {
+    if (!/^[A-Z\d]{2,20}$/.test(d.id ?? '') || ids.has(d.id)) e.push(`${d.id ?? 'a drone'}: id must be unique capitals and digits`);
+    ids.add(d.id);
+    if (!(d.makerLimitG > 0 && d.mountG > 0 && d.mountG < d.makerLimitG)) e.push(`${d.id}: makerLimitG and mountG must be numbers, mount under the limit`);
+    else if (d.makerLimitG - d.mountG <= s.moduleG) e.push(`${d.id}: no room for the empty module, move it to tooSmall`);
+    if (!/^https:\/\//.test(d.source ?? '') || !text(d.basis, 3, 200)) e.push(`${d.id}: needs a source link and a basis`);
+  }
+  return e;
+}
 
 /** One module.json -> a list of things to fix. Empty means it passes. */
 export function problems(def) {
@@ -29,7 +47,6 @@ export function problems(def) {
   if (d.reference !== undefined && !/^[\w(),.%-]{1,80}$/.test(d.reference)) e.push('reference must be a Wikipedia page title');
   if (d.replaces !== undefined && !/^[A-Z]{3}-\d{2}$/.test(d.replaces)) e.push('replaces must be a passport id, like NAL-01');
   if (!(Number.isFinite(d.payloadG) && d.payloadG >= 1 && d.payloadG <= 300)) e.push('payloadG must be a number from 1 to 300');
-  else if (massG(d) >= max) e.push(`loaded module would reach ${massG(d)} g. No listed drone can carry ${max} g or more`);
   if (!Array.isArray(d.modules) || !d.modules.length) e.push('modules needs at least one passport');
   else for (const m of d.modules) {
     const id = m?.id ?? 'passport';
@@ -53,14 +70,17 @@ export function clashes(list) {
 }
 
 const START = '<!-- drones:start, made by check.mjs -->', END = '<!-- drones:end -->';
-export const table = (d) => `${START}\nLoaded mass: **${massG(d)} g**, worked out, not weighed.\n\n| Drone | Room for a module | Fits? | Spare |\n|---|---|---|---|\n${fits(d).map((x) => `| ${x.name} | ${x.limitG} g | ${x.ok ? 'Yes' : 'No'} | ${x.ok ? `${x.spareG} g` : x.spareG ? `${-x.spareG} g too heavy` : 'none, it must be under the limit'} |`).join('\n')}\n${END}`;
+export const table = (d) => `${START}\nLoaded mass: **${massG(d)} g** (${spec.moduleG} g module plus ${d.payloadG} g contents). Simulated: worked out, not weighed.\n\n| Drone | Room for a module | Fits? | Spare | With ${spec.reserve * 100} % kept back |\n|---|---|---|---|---|\n${fits(d).map((x) => `| ${x.name} | ${x.limitG} g | ${x.ok ? 'Yes' : 'No'} | ${x.ok ? `${x.spareG} g` : x.spareG ? `${-x.spareG} g too heavy` : 'none, it must be under the limit'} | ${x.reserveOk ? 'Yes' : 'No'} |`).join('\n')}\n${END}`;
 const swap = (s, t) => { const a = s.indexOf(START), b = s.indexOf(END); return a < 0 || b < a ? `${s.trimEnd()}\n\n${t}\n` : s.slice(0, a) + t + s.slice(b + END.length); };
 const page = (d) => `# ${d.name}\n\n${d.research}\n\n**Inside:** ${d.contents.join('; ')}\n\n**Status:** level 1, a definition. Nobody has built or tested it.\n\n## Which drones can carry it\n\n`;
-const list = (all) => `${START}\n| Module | Loaded mass | ${spec.drones.map((x) => x.name).join(' | ')} |\n|---|---|${spec.drones.map(() => '---|').join('')}\n${all.map(({ dir, def }) => `| [${def.name.replace(/[[\]|]/g, '')}](modules/${dir}/) | ${massG(def)} g | ${fits(def).map((x) => (x.ok ? 'Fits' : 'Too heavy')).join(' | ')} |`).join('\n')}\n${END}`;
+const cell = (x) => (!x.ok ? 'Too heavy' : x.reserveOk ? 'Fits' : 'Fits, not with 20 % kept back');
+/** The README shows the drones a module can fail on. Heavier drones carry every module up to the 300 g contents limit. */
+const small = () => spec.drones.filter((x) => x.limitG <= spec.moduleG + 300);
+const list = (all) => `${START}\n| Module | Loaded mass | ${small().map((x) => x.name).join(' | ')} |\n|---|---|${small().map(() => '---|').join('')}\n${all.map(({ dir, def }) => `| [${def.name.replace(/[[\]|]/g, '')}](modules/${dir}/) | ${massG(def)} g | ${fits(def).filter((x) => small().some((s) => s.id === x.id)).map(cell).join(' | ')} |`).join('\n')}\n\nThe other ${spec.drones.length - small().length} drones in [spec/drones.json](spec/drones.json) carry every module here, by weight alone. Simulated: nothing has been weighed or flown.\n${END}`;
 
 function main(write) {
   const at = (p) => new URL(p, import.meta.url), get = (p) => (existsSync(at(p)) ? readFileSync(at(p), 'utf8').replace(/\r\n/g, '\n') : '');
-  const bad = [], all = [];
+  const bad = droneProblems().map((error) => ({ dir: 'spec/drones.json', error })), all = [];
   for (const dir of readdirSync(at('./modules/'), { withFileTypes: true }).filter((x) => x.isDirectory()).map((x) => x.name).sort()) {
     if (!/^[a-z\d]+(-[a-z\d]+)*$/.test(dir)) bad.push({ dir, error: 'folder name must be lowercase words joined by dashes' });
     let def;
@@ -71,7 +91,7 @@ function main(write) {
   }
   bad.push(...clashes(all));
   for (const { dir, error } of bad) console.error(`FIX  ${dir}: ${error}`);
-  for (const { dir, def } of all) console.log(`OK   ${dir}: ${massG(def)} g, fits ${fits(def).filter((x) => x.ok).map((x) => x.name).join(' and ')}`);
+  for (const { dir, def } of all) console.log(`OK   ${dir}: ${massG(def)} g, fits ${fits(def).filter((x) => x.ok).length} of ${spec.drones.length} listed drones`);
   if (bad.length) return 1;
   const files = all.map(({ dir, def }) => { const p = `./modules/${dir}/README.md`; return [p, swap(get(p) || page(def), table(def))]; });
   files.push(['./README.md', swap(get('./README.md'), list(all))]);
