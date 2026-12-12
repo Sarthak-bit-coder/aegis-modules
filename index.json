@@ -7,9 +7,21 @@
       "kit": "light",
       "name": "Bleed control, light",
       "author": "Sarthak-bit-coder",
-      "grams": 186,
+      "grams": 162,
       "fits": [
-        "X10-1"
+        "X10",
+        "EVOMAX4T",
+        "M30T",
+        "EVO2DUAL640T",
+        "M210V2",
+        "M300RTK",
+        "M350RTK",
+        "M400",
+        "ASTRO",
+        "ASTROMAX",
+        "IF800",
+        "COMMANDER3XL",
+        "X500V2"
       ]
     },
     {
@@ -18,9 +30,20 @@
       "kit": "standard",
       "name": "Bleed control, standard",
       "author": "Sarthak-bit-coder",
-      "grams": 231,
+      "grams": 205,
       "fits": [
-        "X10-1"
+        "X10",
+        "EVOMAX4T",
+        "EVO2DUAL640T",
+        "M210V2",
+        "M300RTK",
+        "M350RTK",
+        "M400",
+        "ASTRO",
+        "ASTROMAX",
+        "IF800",
+        "COMMANDER3XL",
+        "X500V2"
       ]
     },
     {
@@ -29,9 +52,20 @@
       "kit": "standard",
       "name": "Cold exposure blanket",
       "author": "Sarthak-bit-coder",
-      "grams": 214,
+      "grams": 188,
       "fits": [
-        "X10-1"
+        "X10",
+        "EVOMAX4T",
+        "EVO2DUAL640T",
+        "M210V2",
+        "M300RTK",
+        "M350RTK",
+        "M400",
+        "ASTRO",
+        "ASTROMAX",
+        "IF800",
+        "COMMANDER3XL",
+        "X500V2"
       ]
     },
     {
@@ -40,9 +74,21 @@
       "kit": "light",
       "name": "Communications, light",
       "author": "Sarthak-bit-coder",
-      "grams": 188,
+      "grams": 164,
       "fits": [
-        "X10-1"
+        "X10",
+        "EVOMAX4T",
+        "M30T",
+        "EVO2DUAL640T",
+        "M210V2",
+        "M300RTK",
+        "M350RTK",
+        "M400",
+        "ASTRO",
+        "ASTROMAX",
+        "IF800",
+        "COMMANDER3XL",
+        "X500V2"
       ]
     },
     {
@@ -51,9 +97,20 @@
       "kit": "standard",
       "name": "Communications, standard",
       "author": "Sarthak-bit-coder",
-      "grams": 254,
+      "grams": 228,
       "fits": [
-        "X10-1"
+        "X10",
+        "EVOMAX4T",
+        "EVO2DUAL640T",
+        "M210V2",
+        "M300RTK",
+        "M350RTK",
+        "M400",
+        "ASTRO",
+        "ASTROMAX",
+        "IF800",
+        "COMMANDER3XL",
+        "X500V2"
       ]
     },
     {
@@ -62,9 +119,20 @@
       "kit": "light",
       "name": "Flotation, light",
       "author": "Sarthak-bit-coder",
-      "grams": 262,
+      "grams": 238,
       "fits": [
-        "X10-1"
+        "X10",
+        "EVOMAX4T",
+        "EVO2DUAL640T",
+        "M210V2",
+        "M300RTK",
+        "M350RTK",
+        "M400",
+        "ASTRO",
+        "ASTROMAX",
+        "IF800",
+        "COMMANDER3XL",
+        "X500V2"
       ]
     },
     {
@@ -73,10 +141,21 @@
       "kit": "light",
       "name": "Overdose response, light",
       "author": "Sarthak-bit-coder",
-      "grams": 158,
+      "grams": 134,
       "fits": [
-        "X10-1",
-        "M4TD-1"
+        "X10",
+        "EVOMAX4T",
+        "M30T",
+        "EVO2DUAL640T",
+        "M210V2",
+        "M300RTK",
+        "M350RTK",
+        "M400",
+        "ASTRO",
+        "ASTROMAX",
+        "IF800",
+        "COMMANDER3XL",
+        "X500V2"
       ]
     },
     {
@@ -85,9 +164,21 @@
       "kit": "standard",
       "name": "Overdose response, standard",
       "author": "Sarthak-bit-coder",
-      "grams": 196,
+      "grams": 170,
       "fits": [
-        "X10-1"
+        "X10",
+        "EVOMAX4T",
+        "M30T",
+        "EVO2DUAL640T",
+        "M210V2",
+        "M300RTK",
+        "M350RTK",
+        "M400",
+        "ASTRO",
+        "ASTROMAX",
+        "IF800",
+        "COMMANDER3XL",
+        "X500V2"
       ]
     }
   ]

@@ -4,26 +4,32 @@ Open designs for small emergency modules that a drone can carry to a person, wit
 
 They follow [Aegis Module Spec v1](spec/MODULE-SPEC-v1.md). The dock, firmware and app are in [aegis-explorer](https://github.com/Sarthak-bit-coder/aegis-explorer). This is a student project for the Conrad Challenge.
 
-**Nothing here has been built, weighed or flown, and none of it is medical advice.** A "Fits" means the numbers add up on paper. Medical contents need a medical director before any real use.
+**Everything here is simulated. Nothing has been built, weighed or flown, and none of it is medical advice.** A "Fits" means the numbers add up on paper (slicer figures and estimates). Medical contents need a medical director before any real use.
 
 ## Modules and drones
 
 <!-- drones:start, made by check.mjs -->
-| Module | Loaded mass | Skydio X10 | DJI Matrice 4TD |
-|---|---|---|---|
-| [Bleed control, light](modules/bleed-control-light/) | 186 g | Fits | Too heavy |
-| [Bleed control, standard](modules/bleed-control-standard/) | 231 g | Fits | Too heavy |
-| [Cold exposure blanket](modules/cold-exposure-blanket/) | 214 g | Fits | Too heavy |
-| [Communications, light](modules/communications-light/) | 188 g | Fits | Too heavy |
-| [Communications, standard](modules/communications-standard/) | 254 g | Fits | Too heavy |
-| [Flotation, light](modules/flotation-light/) | 262 g | Fits | Too heavy |
-| [Overdose response, light](modules/overdose-response-light/) | 158 g | Fits | Fits |
-| [Overdose response, standard](modules/overdose-response-standard/) | 196 g | Fits | Too heavy |
+| Module | Loaded mass | Skydio X10 | Autel EVO Max 4T | DJI Matrice 30T |
+|---|---|---|---|---|
+| [Bleed control, light](modules/bleed-control-light/) | 162 g | Fits | Fits | Fits, not with 20 % kept back |
+| [Bleed control, standard](modules/bleed-control-standard/) | 205 g | Fits, not with 20 % kept back | Fits, not with 20 % kept back | Too heavy |
+| [Cold exposure blanket](modules/cold-exposure-blanket/) | 188 g | Fits | Fits, not with 20 % kept back | Too heavy |
+| [Communications, light](modules/communications-light/) | 164 g | Fits | Fits | Fits, not with 20 % kept back |
+| [Communications, standard](modules/communications-standard/) | 228 g | Fits, not with 20 % kept back | Fits, not with 20 % kept back | Too heavy |
+| [Flotation, light](modules/flotation-light/) | 238 g | Fits, not with 20 % kept back | Fits, not with 20 % kept back | Too heavy |
+| [Overdose response, light](modules/overdose-response-light/) | 134 g | Fits | Fits | Fits, not with 20 % kept back |
+| [Overdose response, standard](modules/overdose-response-standard/) | 170 g | Fits | Fits | Fits, not with 20 % kept back |
+
+The other 10 drones in [spec/drones.json](spec/drones.json) carry every module here, by weight alone. Simulated: nothing has been weighed or flown.
 <!-- drones:end -->
 
-Each drone's limit and where it comes from is in [spec/drones.json](spec/drones.json). It is the room left after the bracket that holds the module: 315 g on the Skydio X10 and 174 g on the DJI Matrice 4TD.
+There is one module body, 128 g empty with its pouch. A module here is a set of contents for it, so loaded mass is 128 g plus the contents. A drone's room is the maker's limit minus the mount that holds the module: 276 g on the Skydio X10 (385 g limit, 109 g saddle). Each limit and where it comes from is in [spec/drones.json](spec/drones.json), which matches `cad/DRONE-FIT.md` in [aegis-explorer](https://github.com/Sarthak-bit-coder/aegis-explorer). One drone carries one module.
 
-We also designed a full flotation aid with 222 g of contents. At 376 g loaded, neither drone can carry it, so it is not listed.
+"Fits, not with 20 % kept back" means it is under the limit but over 80 % of it, so plan a lighter load for a first flight.
+
+We also designed a full flotation aid with 222 g of contents. At 350 g loaded it is over the X10's 276 g room, so it is not listed. Larger drones could carry it by weight alone.
+
+**Tag.** The reference build reads an NTAG215 tag with a PN532 reader. That tag can be cloned, so the signed approval, checked by the module itself, is the real lock. NTAG 424 DNA is a roadmap upgrade.
 
 ## Add a module
 
