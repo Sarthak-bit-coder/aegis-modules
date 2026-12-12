@@ -9,7 +9,7 @@ const raw = JSON.parse(readFileSync(new URL('./spec/drones.json', import.meta.ur
 export const spec = { ...raw, drones: raw.drones.map((d) => ({ ...d, limitG: d.makerLimitG - d.mountG })) };
 const FIELDS = ['spec', 'type', 'name', 'author', 'license', 'contents', 'kit', 'keywords', 'research', 'payloadG', 'reference', 'replaces', 'modules'];
 const PASSPORT = ['id', 'expires', 'charge', 'lot', 'agency'];
-const text = (s, min, most) => typeof s === 'string' && s.trim().length >= min && s.length <= most && !/[<>\n]|:\/\/|\]\(/.test(s); // no markup, links or images: text ends up in generated READMEs
+const text = (s, min, most) => typeof s === 'string' && s.trim().length >= min && s.length <= most && !/[<>\n]|:\/\/|\]\(|www\./i.test(s); // no markup, links or images: text ends up in generated READMEs
 
 export const massG = (d) => Math.round(spec.moduleG + d.payloadG);
 /** ok: under the limit. reserveOk: module and mount together stay under 80 % of the maker's limit. Both are paper numbers. */
@@ -44,7 +44,7 @@ export function problems(def) {
   if (d.kit !== undefined && !['light', 'standard'].includes(d.kit)) e.push('kit must be light or standard');
   if (!Array.isArray(d.keywords) || d.keywords.length < 2 || !d.keywords.every((k) => /^[a-z][a-z ]{2,29}$/.test(k))) e.push('keywords must be two or more, each 3 to 30 lowercase letters');
   if (!text(d.research, 10, 400)) e.push('research must be one honest line, 10 to 400 characters');
-  if (d.reference !== undefined && !/^[\w(),.%-]{1,80}$/.test(d.reference)) e.push('reference must be a Wikipedia page title');
+  if (d.reference !== undefined && !/^[\w(),.%-]{1,80}$/.test(d.reference)) e.push('reference must be a public article title (letters, digits and ( ) , . % - only)');
   if (d.replaces !== undefined && !/^[A-Z]{3}-\d{2}$/.test(d.replaces)) e.push('replaces must be a passport id, like NAL-01');
   if (!(Number.isFinite(d.payloadG) && d.payloadG >= 1 && d.payloadG <= 300)) e.push('payloadG must be a number from 1 to 300');
   if (!Array.isArray(d.modules) || !d.modules.length) e.push('modules needs at least one passport');

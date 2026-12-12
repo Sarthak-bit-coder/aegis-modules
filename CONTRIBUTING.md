@@ -7,6 +7,7 @@ Thank you for helping. You can add a module, add a drone, or correct a number.
 - It is not a weapon, an irritant, a restraint or a surveillance payload.
 - Its contents are complete, and any mass you did not weigh says "estimate".
 - Its research line says what is unverified.
+- Say whether each claim is real (built, measured, or checked by a test) or simulated. Do not call anything "first" or "only", and do not say built, weighed, tested or flown until it is.
 - You made it or have the right to share it.
 - It has no real patient, agency or officer details. Everything here is public.
 

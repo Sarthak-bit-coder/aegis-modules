@@ -4,7 +4,7 @@ Open designs for small emergency modules that a drone can carry to a person, wit
 
 They follow [Aegis Module Spec v1](spec/MODULE-SPEC-v1.md). The dock, firmware and app are in [aegis-explorer](https://github.com/Sarthak-bit-coder/aegis-explorer). This is a student project for the Conrad Challenge.
 
-**Everything here is simulated. Nothing has been built, weighed or flown, and none of it is medical advice.** A "Fits" means the numbers add up on paper (slicer figures and estimates). Medical contents need a medical director before any real use.
+**Everything here is simulated. Nothing has been built, weighed or flown, and none of it is medical advice.** A "Fits" means the numbers add up on paper (slicer figures and estimates). Medical contents need a medical director before any real use. See [what is real and what is simulated](spec/MODULE-SPEC-v1.md#9-what-is-real-and-what-is-simulated).
 
 ## Modules and drones
 
@@ -23,7 +23,7 @@ They follow [Aegis Module Spec v1](spec/MODULE-SPEC-v1.md). The dock, firmware a
 The other 10 drones in [spec/drones.json](spec/drones.json) carry every module here, by weight alone. Simulated: nothing has been weighed or flown.
 <!-- drones:end -->
 
-There is one module body, 128 g empty with its pouch. A module here is a set of contents for it, so loaded mass is 128 g plus the contents. A drone's room is the maker's limit minus the mount that holds the module: 276 g on the Skydio X10 (385 g limit, 109 g saddle). Each limit and where it comes from is in [spec/drones.json](spec/drones.json), which matches `cad/DRONE-FIT.md` in [aegis-explorer](https://github.com/Sarthak-bit-coder/aegis-explorer). One drone carries one module.
+There is one module body, 128 g empty with its pouch. A module here is a set of contents for it, so loaded mass is 128 g plus the contents. A drone's room is the maker's limit minus the mount that holds the module: 276 g on the Skydio X10 (385 g limit, 109 g saddle). Each limit and where it comes from is in [spec/drones.json](spec/drones.json), which matches [`cad/DRONE-FIT.md`](https://github.com/Sarthak-bit-coder/aegis-explorer/blob/b91808a/cad/DRONE-FIT.md) in aegis-explorer. One drone carries one module.
 
 "Fits, not with 20 % kept back" means it is under the limit but over 80 % of it, so plan a lighter load for a first flight.
 
