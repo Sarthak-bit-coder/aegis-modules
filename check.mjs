@@ -9,7 +9,7 @@ const raw = JSON.parse(readFileSync(new URL('./spec/drones.json', import.meta.ur
 export const spec = { ...raw, drones: raw.drones.map((d) => ({ ...d, limitG: d.makerLimitG - d.mountG })) };
 const FIELDS = ['spec', 'type', 'name', 'author', 'license', 'contents', 'kit', 'keywords', 'research', 'payloadG', 'reference', 'replaces', 'modules'];
 const PASSPORT = ['id', 'expires', 'charge', 'lot', 'agency'];
-const text = (s, min, most) => typeof s === 'string' && s.trim().length >= min && s.length <= most && !/[<>\n]/.test(s);
+const text = (s, min, most) => typeof s === 'string' && s.trim().length >= min && s.length <= most && !/[<>\n]|:\/\/|\]\(/.test(s); // no markup, links or images: text ends up in generated READMEs
 
 export const massG = (d) => Math.round(spec.moduleG + d.payloadG);
 /** ok: under the limit. reserveOk: module and mount together stay under 80 % of the maker's limit. Both are paper numbers. */
