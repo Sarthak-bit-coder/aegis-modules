@@ -14,7 +14,7 @@ Thank you for helping. You can add a module, add a drone, or correct a number.
 Nothing may ask a dock to skip its checks or release a module without a person's signed approval.
 
 ## Rules for a drone
-Use the maker's own published figures and link to them. `makerLimitG` is the smaller of the takeoff margin and the maker's attachment limit. `mountG` is the saddle that holds the module (109 g for the X10 saddle, 121 g for the universal saddle). Say how you got the limit in `basis`, and mark it `"confirmed": false` if you are not sure. A drone with no room left for the 128 g module goes in `tooSmall`.
+Use the maker's own published figures and link to them. `makerLimitG` is the smaller of the takeoff margin and the maker's attachment limit. `mountG` is the saddle that holds the module (105 g for the X10 saddle, 117 g for the universal saddle). Say how you got the limit in `basis`, and mark it `"confirmed": false` if you are not sure. A drone with no room left for the 136 g module goes in `tooSmall`.
 
 ## What happens next
 GitHub runs the check on your pull request. A team member reads it and merges it. Being listed means the numbers fit. It is not a safety or medical approval.

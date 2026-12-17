@@ -19,9 +19,9 @@ test('a good module passes and each broken rule is named', () => {
 
 test('a module exactly at a limit does not fit, one gram under does', () => {
   const x10 = (grams) => fits({ payloadG: grams - spec.moduleG }).find((d) => d.id === 'X10');
-  assert.equal(spec.drones.find((d) => d.id === 'X10').limitG, 276);
-  assert.equal(x10(275).ok, true);
-  assert.equal(x10(276).ok, false);
+  assert.equal(spec.drones.find((d) => d.id === 'X10').limitG, 280);
+  assert.equal(x10(279).ok, true);
+  assert.equal(x10(280).ok, false);
   assert.match(table(good), new RegExp(`Loaded mass: \\*\\*${massG(good)} g`));
 });
 
@@ -31,8 +31,8 @@ test('the 20 % reserve matches cad/DRONE-FIT.md: X10 carries up to the 42 g nalo
   assert.equal(reserve(77), false);
   assert.equal(fits({ payloadG: 110 }).find((d) => d.id === 'X10').ok, true);
   assert.equal(fits({ payloadG: 222 }).find((d) => d.id === 'X10').ok, false);
-  assert.equal(fits({ payloadG: 49 }).find((d) => d.id === 'M30T').ok, true);
-  assert.equal(fits({ payloadG: 50 }).find((d) => d.id === 'M30T').ok, false);
+  assert.equal(fits({ payloadG: 45 }).find((d) => d.id === 'M30T').ok, true);
+  assert.equal(fits({ payloadG: 46 }).find((d) => d.id === 'M30T').ok, false);
 });
 
 test('drones.json passes its own check', () => {

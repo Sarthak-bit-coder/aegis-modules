@@ -27,10 +27,10 @@ The Aegis part sits between the shelf and takeoff: a passport that travels with 
 No module has passed level 2 yet. Every module in this repo is level 1.
 
 ## 2. Mechanical and power
-- Uses the shared module body: tub, lid, two M5 studs and the latch on the drone mount. Dimensions come from the CAD files in [`cad/`](https://github.com/Sarthak-bit-coder/aegis-explorer/tree/b91808a/cad) in the main repo, not from this page, so they cannot drift.
+- Uses the shared module body: tub, lid, two M5 studs and the latch on the drone mount. Dimensions come from the CAD files in `cad/` on the main repo's CAD branch, not from this page, so they cannot drift.
 - The dock charges it through the charge contacts at 5 V. The module must be safe with the pads dead.
-- There is one module design for every drone, and a drone carries one module. Empty it is 128 g (worked out from a slicer and a part list, not weighed). Contents are added to that.
-- Total mass means module and contents. It must be under the room a drone has left after the mount that holds the module: 276 g for the Skydio X10 (385 g attachment limit, 109 g mount), 258 g for the Autel EVO Max 4T and 178 g for the DJI Matrice 30T. [`drones.json`](drones.json) lists 13 drones with each limit, mount and source, and matches [`cad/DRONE-FIT.md`](https://github.com/Sarthak-bit-coder/aegis-explorer/blob/b91808a/cad/DRONE-FIT.md) in the main repo. The figures come from the makers' or dealers' published limits, two are marked unconfirmed, and none is tested. Plan on keeping 20 % of the maker's limit unused; the per-module tables show whether a module still fits with that reserve.
+- There is one module design for every drone, and a drone carries one module. The dock holds three identical modules, and only the contents differ. Empty it is about 136 g by estimate (slicer figures and a part list, including 16 g for the simulated emergency drop in section 11). Nothing is weighed. Contents are added to that.
+- Total mass means module and contents. It must be under the room a drone has left after the mount that holds the module: 280 g for the Skydio X10 (385 g attachment limit, 105 g mount), 262 g for the Autel EVO Max 4T and 182 g for the DJI Matrice 30T. With the 20 % reserve the Matrice 30T carries no module at all. [`drones.json`](drones.json) lists 13 drones that can carry it and 4 that cannot, including the DJI Matrice 4TD (4 g over with the empty module, so it is not supported). It lists the limit, mount and source of each and matches `cad/DRONE-FIT.md` in the main repo's CAD branch (not on `master` yet). The figures come from the makers' or dealers' published limits, two are marked unconfirmed, and none is tested. Plan on keeping 20 % of the maker's limit unused; the per-module tables show whether a module still fits with that reserve.
 - A smaller payload leaves more spare weight. `kit` (light or standard) only labels how much the contents are. It never changes the module or a check.
 
 ## 3. Definition
@@ -63,13 +63,13 @@ The record each physical module carries on its tag. `module.json` holds `id`, `e
 | seated | yes | Read from the seat switch | **no** |
 | `lot`, `agency` | no, but the fleet page warns without them | Up to 40 plain characters | n/a |
 
-**The tag is a label, not a lock.** The reference build uses an NTAG215 tag read by a PN532 reader, chosen for cost. That tag can be read, copied and rewritten, so an attacker can clone it or edit its expiry and charge. A dock must not treat a tag as proof that a module is genuine or in date. The lock is the signed approval, which the module checks itself with a key that is never on the tag (section 5), together with the mass check and the seat switch. A cloned tag can at most make the dock's early checks pass; it cannot release a module. Roadmap: move to NTAG 424 DNA, which signs each read, so the dock can tell a copy from the original. Until then the tag's expiry and charge are advisory, and a dock should take them from the module over the signed link when that exists (not built). If the tag is NTAG215, set its lock bits and password protection when it is written. That slows a casual rewrite and does not stop a determined one.
+**The tag is a label, not a lock.** The reference build uses an NTAG 424 DNA tag read by a PN532 reader. On every tap the tag adds its UID, a read counter and a short AES-CMAC to its text, so a plain copy shows an old counter or a bad CMAC, and the dock refuses it. The firmware has this check and its unit tests (`verifySun`). No real tag has been read yet (section 9). The dock still holds the tag's key in its own configuration, so anyone who extracts that key can make a tag that passes. A dock must therefore not treat a tag as proof that a module is genuine or in date. The lock is the signed approval, which the module checks itself with a key that is never on the tag (section 5), together with the mass check and the seat switch. A cloned or forged tag can at most make the dock's early checks pass; it cannot release a module. The tag's expiry and charge are advisory, and a dock should take them from the module over the signed link when that exists (not built). If a tag is a plain NTAG215 instead, it can be copied and rewritten, so treat it as a label only. Set its lock bits and password protection when it is written. That slows a casual rewrite and does not stop a determined one.
 
 ## 5. Release
 This section is a design. Steps 1 to 4 are simulated in the bench relay and unit tests, and have not run on hardware (section 9). The level 3 requirements below are not built.
 
 1. A named person approves one module, on one drone, for one incident. The approval is signed, lasts at most 10 minutes and works once.
-2. The dock checks the passport, tag, weight and approval, in that order, and stops at the first problem.
+2. The dock checks the passport, tag, weight and approval, in that order, and stops at the first problem. In the current firmware the dock does the expiry, charge, mass and seat checks (`rules.cpp`). The module checks only the signed approval, its own timer and its battery. A module that re-checks mass or expiry itself is a design idea, not built.
 3. The module checks the signature **itself**, then starts its own timer (1 to 300 s).
 4. The latch is closed by default. It stays closed, or closes, when the timer ends, the battery is low, or the message does not check out. Losing the dock or the link never opens it.
 
@@ -111,7 +111,7 @@ Adding an optional field keeps version 1. Removing a field, changing what one me
 | Firmware | Builds, and runs against **simulated** docks and modules. Not on real hardware |
 | Approval signing and the module's own check | **Simulated** (bench relay and unit tests). Level 3 needs the changes in section 5 |
 | Officer app, call suggestions | **Simulated.** Calls are made up. The AI only suggests. A person approves every release |
-| NFC tag read | **Planned.** No tag has been read by a real reader yet |
+| NFC tag read | The CMAC check is in firmware and its unit tests. **No tag has been read by a real reader yet** |
 | Flight with a module | **None** |
 
 ## 10. Threat model and known gaps
@@ -122,7 +122,7 @@ Assumed attacker: someone with a radio near the dock or drone, someone who steal
 | **Replay** of an approval | The module remembers the newest `iat` and refuses older. It cannot read `exp`, so an approval captured and held back stays valid until a newer one is used. The dock also keeps seen nonces | Module-made challenge (section 5), so an approval works once, on one module, soon after it was asked for |
 | **Forgery** | One shared HMAC key in every dock and module. One extracted key forges everything | Key per module, flash encryption, secure boot, later Ed25519 |
 | **Insider or stolen sign-in** | The relay signs for any signed-in officer, so the relay is the real approver. A hacked relay or a stolen sign-in can approve | Approval signed on the officer's own device (for example a hardware security key), agency role list, an audit log the officer cannot edit, a second person for a high-risk module |
-| **Clone** of the NFC tag | NTAG215 is copyable and rewritable | Tag is only a label. Lock is the signed approval, mass and seat. Roadmap NTAG 424 DNA |
+| **Clone** of the NFC tag | NTAG 424 DNA signs each read and the dock checks it, but the dock holds the tag key, and no real tag has been read yet. A plain NTAG215 would be copyable | Tag is only a label. Lock is the signed approval, mass and seat. Per-tag keys kept off the dock |
 | **Downgrade** | A dock refuses an unknown `v`, but nothing stops it accepting an old one, or a plain tag where a signed one is expected | Dock pins a minimum version and a minimum tag type, and refuses to go back. The version sits inside the signed message |
 | **Policy tampering** | The `policy` message that relaxes expiry or charge to a warning is not signed in the draft | Sign it with the agency key and log every change. Mass and seat can never be relaxed |
 | **Expiry and clock** | The dock takes time from NTP, which can be spoofed. A 30 s skew allowance makes an approval last up to 10 min 30 s | Signed time from the approving service, or NTS. Count skew inside the 10 minute limit |
@@ -132,3 +132,11 @@ Assumed attacker: someone with a radio near the dock or drone, someone who steal
 | **Wrong drone** | The drone id comes from dock configuration | Module and mount report the drone they are fixed to, or the officer confirms it |
 
 Fail-safe behaviour (closed latch on any fault, low battery or lost link) is a design rule, and no hardware test of it exists yet.
+
+## 11. Emergency drop (simulated)
+A design idea, simulated only. Nothing is built, tested or flown. See `cad/DROP-AND-ATTACH.md` on the main repo's CAD branch (not on `master` yet) for the parts, the hand calculations and the test plan.
+- Only the pouch drops, on a small parachute. The module stays on the drone. The parachute, foam pad and lines add about 16 g (estimate) to the module.
+- The drop uses the same latch as a normal release. The servo moves only inside the one-time window that a person approved for one module, one drone and one incident (section 5). A lost link or a late message never drops it.
+- **Never over people.** If the canopy fails to open, a 100 g pouch from 10 m lands at about 14 m/s, hard enough to hurt someone. Tests use dummy kits (sand in a bag, never medicine), over a cleared field, with a person ready to stop them.
+- A person must pack a new pouch, canopy and foam pad after a drop. The dock cannot do it.
+- Any real use needs the agency's and the aviation regulator's approval first.

@@ -7,7 +7,7 @@
       "kit": "light",
       "name": "Bleed control, light",
       "author": "Sarthak-bit-coder",
-      "grams": 162,
+      "grams": 170,
       "fits": [
         "X10",
         "EVOMAX4T",
@@ -30,7 +30,7 @@
       "kit": "standard",
       "name": "Bleed control, standard",
       "author": "Sarthak-bit-coder",
-      "grams": 205,
+      "grams": 213,
       "fits": [
         "X10",
         "EVOMAX4T",
@@ -52,7 +52,7 @@
       "kit": "standard",
       "name": "Cold exposure blanket",
       "author": "Sarthak-bit-coder",
-      "grams": 188,
+      "grams": 196,
       "fits": [
         "X10",
         "EVOMAX4T",
@@ -74,7 +74,7 @@
       "kit": "light",
       "name": "Communications, light",
       "author": "Sarthak-bit-coder",
-      "grams": 164,
+      "grams": 172,
       "fits": [
         "X10",
         "EVOMAX4T",
@@ -97,7 +97,7 @@
       "kit": "standard",
       "name": "Communications, standard",
       "author": "Sarthak-bit-coder",
-      "grams": 228,
+      "grams": 236,
       "fits": [
         "X10",
         "EVOMAX4T",
@@ -119,7 +119,7 @@
       "kit": "light",
       "name": "Flotation, light",
       "author": "Sarthak-bit-coder",
-      "grams": 238,
+      "grams": 246,
       "fits": [
         "X10",
         "EVOMAX4T",
@@ -141,7 +141,7 @@
       "kit": "light",
       "name": "Overdose response, light",
       "author": "Sarthak-bit-coder",
-      "grams": 134,
+      "grams": 142,
       "fits": [
         "X10",
         "EVOMAX4T",
@@ -164,7 +164,7 @@
       "kit": "standard",
       "name": "Overdose response, standard",
       "author": "Sarthak-bit-coder",
-      "grams": 170,
+      "grams": 178,
       "fits": [
         "X10",
         "EVOMAX4T",
