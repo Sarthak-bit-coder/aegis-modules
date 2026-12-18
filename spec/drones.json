@@ -6,24 +6,35 @@
   "reserve": 0.2,
   "reserveNote": "Plan on keeping 20 % of the maker's limit unused for a first flight.",
   "drones": [
-    { "id": "X10", "name": "Skydio X10", "role": "demo", "makerLimitG": 385, "mountG": 105, "mount": "X10 saddle", "basis": "stated by Skydio", "source": "https://www.skydio.com/products/attachments" },
-    { "id": "EVOMAX4T", "name": "Autel EVO Max 4T", "makerLimitG": 379, "mountG": 117, "mount": "universal saddle", "basis": "NOT confirmed: 1,999 g takeoff limit minus 1,620 g as resellers list it. Autel's developer page says 1,645 g, which would leave 354 g", "confirmed": false, "source": "https://developer.autelrobotics.com/doc/payload_sdk/v1/psdk_docs/en/50/3" },
-    { "id": "M30T", "name": "DJI Matrice 30T", "makerLimitG": 299, "mountG": 117, "mount": "universal saddle", "basis": "takeoff limit 4,069 g minus 3,770 g", "source": "https://www.dji.com/support/product/matrice-30" },
-    { "id": "EVO2DUAL640T", "name": "Autel EVO II Dual 640T", "makerLimitG": 863, "mountG": 117, "mount": "universal saddle", "basis": "NOT confirmed: 2,000 g is the older version's takeoff limit, minus 1,137 g", "confirmed": false, "source": "https://dronexl.co/2020/12/15/dji-mavic-2-enterprise-advanced-versus-autel-evo-ii-dual-640t" },
-    { "id": "M210V2", "name": "DJI Matrice 210 V2 (no longer made)", "makerLimitG": 1340, "mountG": 117, "mount": "universal saddle", "basis": "stated by DJI", "source": "https://www.dji.com/support/product/matrice-200-series-v2" },
-    { "id": "M300RTK", "name": "DJI Matrice 300 RTK", "makerLimitG": 2700, "mountG": 117, "mount": "universal saddle", "basis": "listed by a DJI dealer", "source": "https://www.heliguy.com/blogs/posts/dji-drone-payload-compatibility-and-maximum-payload-capacity-guide/" },
-    { "id": "M350RTK", "name": "DJI Matrice 350 RTK", "makerLimitG": 2700, "mountG": 117, "mount": "universal saddle", "basis": "stated by DJI", "source": "https://enterprise-insights.dji.com/blog/dji-matrice-400-vs.-m350-rtk-detailed-upgrade-overview" },
-    { "id": "M400", "name": "DJI Matrice 400", "makerLimitG": 6000, "mountG": 117, "mount": "universal saddle", "basis": "stated by DJI", "source": "https://enterprise.dji.com/matrice-400/specs" },
-    { "id": "ASTRO", "name": "Freefly Astro", "makerLimitG": 1500, "mountG": 117, "mount": "universal saddle", "basis": "stated by Freefly", "source": "https://freeflysystems.com/knowledge-base/what-is-the-maximum-payload-capacity-of-astro" },
-    { "id": "ASTROMAX", "name": "Freefly Astro Max", "makerLimitG": 3000, "mountG": 117, "mount": "universal saddle", "basis": "stated by Freefly", "source": "https://freeflysystems.com/astro/specs" },
-    { "id": "IF800", "name": "Inspired Flight IF800", "makerLimitG": 3000, "mountG": 117, "mount": "universal saddle", "basis": "3.0 kg payload listed by a dealer", "source": "https://advexure.com/products/inspired-flight-if800-quadcopter-w-ground-control-station" },
-    { "id": "COMMANDER3XL", "name": "Draganfly Commander 3XL", "makerLimitG": 9979, "mountG": 117, "mount": "universal saddle", "basis": "22 lb, stated by Draganfly", "source": "https://draganfly.com/commander-3-xl/" },
-    { "id": "X500V2", "name": "Holybro X500 V2 kit", "role": "backup demo", "makerLimitG": 1000, "mountG": 117, "mount": "universal saddle", "basis": "stated by Holybro with a 5,000 mAh battery", "source": "https://docs.holybro.com/drone-development-kit/px4-development-kit-x500v2" }
+    { "id": "X10", "name": "Skydio X10", "role": "demo", "makerLimitG": 385, "mountG": 105, "mount": "X10 saddle", "saddle": "x10", "basis": "stated by Skydio", "source": "https://www.skydio.com/products/attachments" },
+    { "id": "EVOMAX4T", "name": "Autel EVO Max 4T", "makerLimitG": 379, "mountG": 117, "mount": "universal saddle", "saddle": "universal", "basis": "NOT confirmed: 1,999 g takeoff limit minus 1,620 g as resellers list it. Autel's developer page says 1,645 g, which would leave 354 g", "confirmed": false, "source": "https://developer.autelrobotics.com/doc/payload_sdk/v1/psdk_docs/en/50/3" },
+    { "id": "M30T", "name": "DJI Matrice 30T", "makerLimitG": 299, "mountG": 117, "mount": "universal saddle", "saddle": "universal", "basis": "takeoff limit 4,069 g minus 3,770 g", "source": "https://www.dji.com/support/product/matrice-30" },
+    { "id": "EVO2DUAL640T", "name": "Autel EVO II Dual 640T", "makerLimitG": 863, "mountG": 117, "mount": "universal saddle", "saddle": "universal", "basis": "NOT confirmed: 2,000 g is the older version's takeoff limit, minus 1,137 g", "confirmed": false, "source": "https://dronexl.co/2020/12/15/dji-mavic-2-enterprise-advanced-versus-autel-evo-ii-dual-640t" },
+    { "id": "M210V2", "name": "DJI Matrice 210 V2 (no longer made)", "makerLimitG": 1340, "mountG": 117, "mount": "universal saddle", "saddle": "universal", "basis": "stated by DJI", "source": "https://www.dji.com/support/product/matrice-200-series-v2" },
+    { "id": "M300RTK", "name": "DJI Matrice 300 RTK", "makerLimitG": 2700, "mountG": 117, "mount": "universal saddle", "saddle": "universal", "basis": "listed by a DJI dealer", "source": "https://www.heliguy.com/blogs/posts/dji-drone-payload-compatibility-and-maximum-payload-capacity-guide/" },
+    { "id": "M350RTK", "name": "DJI Matrice 350 RTK", "makerLimitG": 2700, "mountG": 117, "mount": "universal saddle", "saddle": "universal", "basis": "stated by DJI", "source": "https://enterprise-insights.dji.com/blog/dji-matrice-400-vs.-m350-rtk-detailed-upgrade-overview" },
+    { "id": "M400", "name": "DJI Matrice 400", "makerLimitG": 6000, "mountG": 117, "mount": "universal saddle", "saddle": "universal", "basis": "stated by DJI", "source": "https://enterprise.dji.com/matrice-400/specs" },
+    { "id": "ASTRO", "name": "Freefly Astro", "makerLimitG": 1500, "mountG": 117, "mount": "universal saddle", "saddle": "universal", "basis": "stated by Freefly", "source": "https://freeflysystems.com/knowledge-base/what-is-the-maximum-payload-capacity-of-astro" },
+    { "id": "ASTROMAX", "name": "Freefly Astro Max", "makerLimitG": 3000, "mountG": 117, "mount": "universal saddle", "saddle": "universal", "basis": "stated by Freefly", "source": "https://freeflysystems.com/astro/specs" },
+    { "id": "IF800", "name": "Inspired Flight IF800", "makerLimitG": 3000, "mountG": 117, "mount": "universal saddle", "saddle": "universal", "basis": "3.0 kg payload listed by a dealer", "source": "https://advexure.com/products/inspired-flight-if800-quadcopter-w-ground-control-station" },
+    { "id": "COMMANDER3XL", "name": "Draganfly Commander 3XL", "makerLimitG": 9979, "mountG": 117, "mount": "universal saddle", "saddle": "universal", "basis": "22 lb, stated by Draganfly", "source": "https://draganfly.com/commander-3-xl/" },
+    { "id": "X500V2", "name": "Holybro X500 V2 kit", "role": "backup demo", "makerLimitG": 1000, "mountG": 117, "mount": "universal saddle", "saddle": "universal", "basis": "stated by Holybro with a 5,000 mAh battery", "source": "https://docs.holybro.com/drone-development-kit/px4-development-kit-x500v2" }
   ],
   "tooSmall": [
-    { "name": "DJI Matrice 4TD", "makerLimitG": 240, "result": "4 g over with the empty module and mount", "source": "https://enterprise.dji.com/dock-3/specs" },
-    { "name": "DJI Matrice 4T", "makerLimitG": 200, "result": "44 g over", "source": "https://enterprise.dji.com/matrice-4-series/specs" },
-    { "name": "DJI Mavic 3T", "makerLimitG": 130, "result": "123 g over", "source": "https://enterprise.dji.com/mavic-3-enterprise/specs" },
-    { "name": "Parrot ANAFI USA", "makerLimitG": 144, "result": "109 g over", "source": "https://www.parrot.com/en/drones/anafi-usa/technical-specifications" }
+    { "name": "DJI Matrice 4TD", "saddle": "matrice4", "makerLimitG": 240, "result": "4 g over with the empty module and mount", "source": "https://enterprise.dji.com/dock-3/specs" },
+    { "name": "DJI Matrice 4T", "saddle": "matrice4", "makerLimitG": 200, "result": "44 g over", "source": "https://enterprise.dji.com/matrice-4-series/specs" },
+    { "name": "DJI Mavic 3T", "saddle": "universal", "makerLimitG": 130, "result": "123 g over", "source": "https://enterprise.dji.com/mavic-3-enterprise/specs" },
+    { "name": "Parrot ANAFI USA", "saddle": "universal", "makerLimitG": 144, "result": "109 g over", "source": "https://www.parrot.com/en/drones/anafi-usa/technical-specifications" }
+  ],
+  "kitsNote": "Contents that go in the pouch, from cad/DRONE-FIT.md. Estimates.",
+  "kits": [
+    { "name": "naloxone, one spray", "g": 6 },
+    { "name": "light bleed kit", "g": 34 },
+    { "name": "light radio", "g": 36 },
+    { "name": "naloxone, full kit", "g": 42 },
+    { "name": "bleed kit", "g": 77 },
+    { "name": "phone or radio", "g": 100 },
+    { "name": "light float", "g": 110 },
+    { "name": "full float", "g": 222 }
   ]
 }

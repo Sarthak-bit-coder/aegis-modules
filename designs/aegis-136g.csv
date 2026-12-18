@@ -1,0 +1,43 @@
+kind,name,value,from
+module,"Printed tub",24.5,slicer
+module,"Printed lid",14.9,slicer
+module,"Printed pouch frame",14,slicer
+module,"Printed latch arm",1.1,slicer
+module,"Two aluminium M5 studs with four nuts",4.5,estimate
+module,"8 M3 screws and 8 brass inserts",9,estimate
+module,"Small screws",1.5,estimate
+module,"Two brass charge screws, two ring terminals, wire",3.5,estimate
+module,"Parachute, lines, foam pad and lanyard (simulated drop)",16,estimate
+module,"MG90S servo",13.4,estimate
+module,"LiPo cell, 400 mAh",9,estimate
+module,"ESP32-C3 board",2.5,estimate
+module,"Charger board",2,estimate
+module,"5 V booster",2.5,estimate
+module,"Pouch switch, 2 lights, NFC tag",2.6,estimate
+module,"Wires and foam tape",5,estimate
+module,"Empty pouch and its loop",10,estimate
+mount,"Printed latch core",35.8,slicer
+mount,"Printed latch slide",10.2,slicer
+mount,"Four printed feet",5.4,slicer
+mount,"Four carbon legs and glue",14,estimate
+mount,"Two straps, trimmed to fit",10,estimate
+mount,"Spring, pads and 4 screws",8,estimate
+saddle,x10,21.5,slicer
+saddle,matrice4,24.8,slicer
+saddle,universal,33.8,slicer
+name,"Aegis module, Dec 16 design (simulated)",,
+release,approvedBy,person,
+release,signed,true,
+release,oneTime,true,
+release,windowS,120,
+release,approvalValidS,600,
+check,expiry,dock,
+check,charge,dock,
+check,weight,dock,
+check,seat,dock,
+relax,agencyMayRelax,expiry;charge,
+tag,tag,NTAG 424 DNA,
+label,release,simulated,
+label,tag,simulated,
+label,mass,simulated,
+label,flight,simulated,

@@ -26,6 +26,7 @@ export function droneProblems(s = raw) {
     ids.add(d.id);
     if (!(d.makerLimitG > 0 && d.mountG > 0 && d.mountG < d.makerLimitG)) e.push(`${d.id}: makerLimitG and mountG must be numbers, mount under the limit`);
     else if (d.makerLimitG - d.mountG <= s.moduleG) e.push(`${d.id}: no room for the empty module, move it to tooSmall`);
+    if (!['x10', 'matrice4', 'universal'].includes(d.saddle)) e.push(`${d.id}: saddle must be x10, matrice4 or universal`);
     if (!/^https:\/\//.test(d.source ?? '') || !text(d.basis, 3, 200)) e.push(`${d.id}: needs a source link and a basis`);
   }
   return e;

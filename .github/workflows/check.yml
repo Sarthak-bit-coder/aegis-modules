@@ -9,4 +9,5 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
       - run: node check.mjs
-      - run: node --test check.test.mjs
+      - run: node design.mjs designs/aegis-136g.json
+      - run: node --test

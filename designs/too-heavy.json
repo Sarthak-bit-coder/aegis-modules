@@ -1,0 +1,162 @@
+{
+  "name": "Too heavy example (made up, fails on purpose)",
+  "moduleParts": [
+    {
+      "name": "Printed tub",
+      "g": 24.5,
+      "from": "slicer"
+    },
+    {
+      "name": "Printed lid",
+      "g": 14.9,
+      "from": "slicer"
+    },
+    {
+      "name": "Printed pouch frame",
+      "g": 14,
+      "from": "slicer"
+    },
+    {
+      "name": "Printed latch arm",
+      "g": 1.1,
+      "from": "slicer"
+    },
+    {
+      "name": "Two aluminium M5 studs with four nuts",
+      "g": 4.5,
+      "from": "estimate"
+    },
+    {
+      "name": "8 M3 screws and 8 brass inserts",
+      "g": 9,
+      "from": "estimate"
+    },
+    {
+      "name": "Small screws",
+      "g": 1.5,
+      "from": "estimate"
+    },
+    {
+      "name": "Two brass charge screws, two ring terminals, wire",
+      "g": 3.5,
+      "from": "estimate"
+    },
+    {
+      "name": "Parachute, lines, foam pad and lanyard (simulated drop)",
+      "g": 16,
+      "from": "estimate"
+    },
+    {
+      "name": "MG90S servo",
+      "g": 13.4,
+      "from": "estimate"
+    },
+    {
+      "name": "LiPo cell, 400 mAh",
+      "g": 9,
+      "from": "estimate"
+    },
+    {
+      "name": "ESP32-C3 board",
+      "g": 2.5,
+      "from": "estimate"
+    },
+    {
+      "name": "Charger board",
+      "g": 2,
+      "from": "estimate"
+    },
+    {
+      "name": "5 V booster",
+      "g": 2.5,
+      "from": "estimate"
+    },
+    {
+      "name": "Pouch switch, 2 lights, NFC tag",
+      "g": 2.6,
+      "from": "estimate"
+    },
+    {
+      "name": "Wires and foam tape",
+      "g": 5,
+      "from": "estimate"
+    },
+    {
+      "name": "Empty pouch and its loop",
+      "g": 10,
+      "from": "estimate"
+    },
+    {
+      "name": "Spare 400 mAh battery",
+      "g": 60,
+      "from": "estimate"
+    },
+    {
+      "name": "Metal cover",
+      "g": 45,
+      "from": "estimate"
+    }
+  ],
+  "mountParts": [
+    {
+      "name": "Printed latch core",
+      "g": 35.8,
+      "from": "slicer"
+    },
+    {
+      "name": "Printed latch slide",
+      "g": 10.2,
+      "from": "slicer"
+    },
+    {
+      "name": "Four printed feet",
+      "g": 5.4,
+      "from": "slicer"
+    },
+    {
+      "name": "Four carbon legs and glue",
+      "g": 14,
+      "from": "estimate"
+    },
+    {
+      "name": "Two straps, trimmed to fit",
+      "g": 10,
+      "from": "estimate"
+    },
+    {
+      "name": "Spring, pads and 4 screws",
+      "g": 8,
+      "from": "estimate"
+    }
+  ],
+  "saddlesG": {
+    "x10": 21.5,
+    "matrice4": 24.8,
+    "universal": 33.8
+  },
+  "release": {
+    "approvedBy": "dock",
+    "signed": true,
+    "oneTime": true,
+    "windowS": 120,
+    "approvalValidS": 600
+  },
+  "checks": {
+    "expiry": "dock",
+    "charge": "dock",
+    "weight": "dock",
+    "seat": false
+  },
+  "agencyMayRelax": [
+    "expiry",
+    "charge",
+    "weight"
+  ],
+  "tag": "NTAG215",
+  "labels": {
+    "release": "simulated",
+    "tag": "simulated",
+    "mass": "real",
+    "flight": "simulated"
+  }
+}
