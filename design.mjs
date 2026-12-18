@@ -34,7 +34,7 @@ export function criteria(d) {
   for (const k of ['expiry', 'charge', 'weight', 'seat']) add(BY.includes(c[k]), `Design checks ${k}, by the dock, the module or both (spec 4)`, `Set checks.${k} to "dock", "module" or "both"`);
   const relax = (d.agencyMayRelax ?? []).filter((k) => k === 'weight' || k === 'seat');
   add(!relax.length, 'An agency may relax only expiry and charge, never weight or seat (spec 4)', `Remove ${relax.join(' and ')} from agencyMayRelax`);
-  add(d.tag === 'NTAG 424 DNA', 'Tag is NTAG 424 DNA, which signs each read (spec 4). A plain tag is a copyable label', `Tag is "${d.tag}". Use NTAG 424 DNA, and keep the signed approval as the real lock`);
+  add(d.tag === 'NTAG 424 DNA', 'Tag is NTAG 424 DNA, which signs each read. The spec allows a plain tag only as a copyable label; the reference build requires this one', `Tag is "${d.tag}". Use NTAG 424 DNA, and keep the signed approval as the real lock`);
   add(['release', 'tag', 'mass', 'flight'].every((k) => ['real', 'simulated'].includes(L[k])), 'Every claim (release, tag, mass, flight) is labelled real or simulated (spec 9)', 'Add labels.release, tag, mass and flight, each "real" or "simulated"');
   add(L.mass !== 'real' || all.every((p) => p.from === 'measured'), 'A "real" mass needs every part measured on a scale', 'Label mass "simulated" until every part is measured');
   add(L.flight !== 'real', 'A "real" flight needs evidence this tool cannot check, so it is never accepted here', 'Label flight "simulated"');
@@ -57,10 +57,10 @@ export function compile(d, kitName = 'naloxone, full kit') {
 }
 
 export function report(r) {
-  const L = [r.name, `Module ${r.moduleG} g, mount core ${r.mountCoreG} g plus a saddle. ${r.measured} of ${r.parts} parts measured, so every gram below is an estimate.`, '', 'Module Spec v1 criteria:'];
+  const L = [r.name, `Module ${r.moduleG} g, mount core ${r.mountCoreG} g plus a saddle. ${r.measured} of ${r.parts} parts measured, so every gram below is an estimate.`, '', 'Acceptance criteria (Module Spec v1 and the reference build):'];
   for (const c of r.criteria) L.push(`  ${c.ok ? 'PASS' : 'FAIL'}  ${c.what}${c.fix ? `\n        change: ${c.fix}` : ''}`);
   L.push('', `Drones, ${spec.reserve * 100} % of the limit kept back, target kit "${r.kit.name}" ${r.kit.g} g: ${r.drones.filter((x) => x.ok).length} of ${r.drones.length} can carry it (estimates)`);
-  for (const x of r.drones) L.push(`  ${x.ok ? 'PASS' : 'FAIL'}  ${x.name}: mount ${x.mountG} g, ${x.roomG} g room for module and contents, ${x.ok ? `${x.spareG} g spare` : `cut ${x.cutG} g from the module or mount${x.noReserveOk ? ' (it fits without the reserve)' : ''}`}. ${x.kits.length ? `Kits that fit: ${x.kits.join('; ')}` : 'No kit fits'}`);
+  for (const x of r.drones) L.push(`  ${x.ok ? 'PASS' : 'FAIL'}  ${x.name}: mount ${x.mountG} g, ${x.roomG} g room for module and contents, ${x.ok ? `${x.spareG} g spare` : x.roomG <= 0 ? 'out of reach: the mount alone is over the reserve' : `cut ${x.cutG} g from the module or mount${x.noReserveOk ? ' (it fits without the reserve)' : ''}`}. ${x.kits.length ? `Kits that fit: ${x.kits.join('; ')}` : 'No kit fits'}`);
   return L.join('\n');
 }
 

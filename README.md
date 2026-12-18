@@ -12,8 +12,6 @@ A small checker (`check.mjs`) tests the module files. A design compiler (`design
 
 **State (all simulated, all estimates):** the spec is a draft. No module has been printed, weighed, wired or flown. The release and signing parts run only against simulated docks and unit tests. See [what is real and what is simulated](spec/MODULE-SPEC-v1.md#9-what-is-real-and-what-is-simulated).
 
-Open designs for small emergency modules that a drone can carry to a person, with a table of which drones can carry each one.
-
 They follow [Aegis Module Spec v1](spec/MODULE-SPEC-v1.md). The dock, firmware and app are in [aegis-explorer](https://github.com/Sarthak-bit-coder/aegis-explorer). This is a student project for the Conrad Challenge.
 
 **Everything here is simulated. Nothing has been built, weighed or flown, and none of it is medical advice.** A "Fits" means the numbers add up on paper (slicer figures and estimates). Medical contents need a medical director before any real use. See [what is real and what is simulated](spec/MODULE-SPEC-v1.md#9-what-is-real-and-what-is-simulated).
@@ -57,7 +55,7 @@ node design.mjs designs/too-heavy.json     fails on purpose: heavy parts, a rela
 The input is JSON, or CSV with the columns `kind,name,value,from` (`designs/aegis-136g.csv` is the same design). It lists the module parts and the mount parts, with grams and where each figure comes from (`measured`, `slicer` or `estimate`), plus the release rules, which checks the design makes, the tag and a real or simulated label on each claim. The report gives:
 
 1. the module and mount mass, and how many parts are measured;
-2. a pass or fail for each Module Spec criterion, with what to change;
+2. a pass or fail for each acceptance criterion (the spec's rules plus what the reference build requires), with what to change;
 3. a pass or fail for every drone in `spec/drones.json` (17, the same as `cad/DRONE-FIT.md`) with 20 % of its limit kept back: grams spare or grams to cut, and the kits that fit.
 
 For the Dec 16 design (estimates): module 136 g, X10 mount 105 g, so the X10 has 203 g for module and contents with the reserve. 12 of 17 drones carry the 42 g naloxone kit. The Matrice 30T needs 56 g cut. The exit code is 1 when a criterion fails or no drone passes. Use `--kit "bleed kit"` to test another kit.
